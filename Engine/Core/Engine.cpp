@@ -43,8 +43,9 @@ Engine::~Engine()
 void Engine::Run()
 {
 	LARGE_INTEGER currentTime;
-	LARGE_INTEGER previoustime;
+	LARGE_INTEGER previousTime;
 	QueryPerformanceCounter(&currentTime);//1초에 증가하는 카운터 수
+	previousTime = currentTime;
 
 	LARGE_INTEGER frequency;
 	QueryPerformanceFrequency(&frequency);//현재 카운터
@@ -67,7 +68,7 @@ void Engine::Run()
 		// 프레임 시간 계산.
 		// (현재 시간 - 이전 시간) / 주파수 = 초단위.
 		QueryPerformanceCounter(&currentTime);
-		float deltaTime = (currentTime.QuadPart - previoustime.QuadPart) / (float)frequency.QuadPart;
+		float deltaTime = (currentTime.QuadPart - previousTime.QuadPart) / (float)frequency.QuadPart;
 
 		input.ProcessInput();
 
@@ -78,7 +79,7 @@ void Engine::Run()
 			Tick(deltaTime);
 			Render();
 
-			previoustime = currentTime;
+			previousTime = currentTime;
 
 			input.SavePreviousKeyStates();
 
@@ -90,24 +91,46 @@ void Engine::Run()
 	}
 }
 
+void Engine::AddLevel(Level* newLevel)
+{
+	if (mainLevel)
+	{
+		delete mainLevel;
+	}
+	mainLevel = newLevel;
+}
+
 void Engine::CleanUp()
 {
-	SafeDelete();//todo: 어떻게할지
+	SafeDelete(mainLevel);
 }
 
 void Engine::Quit() { isQuit = true; }
 
 Engine& Engine::Get() { return *instance; }
 
-//todo: BeginPlay() 만들어야함
+void Engine::BeginPlay()
+{
+	if (mainLevel)
+	{
+		mainLevel->BeginPlay();
+	}
+}
 
 void Engine::Tick(float deltaTime)
 {
-	//todo:여기도
+	if (mainLevel)
+	{
+		mainLevel->Tick(deltaTime);
+	}
 }
 
 void Engine::Render()
 {
-	Utils::SetConsoleTextColor(FOREGROUND_BLUE | FOREGROUND_GREEN | FOREGROUND_RED)
+	Utils::SetConsoleTextColor(FOREGROUND_BLUE | FOREGROUND_GREEN | FOREGROUND_RED);
+	if (mainLevel)
+	{
+		mainLevel->Render();
+	}
 }
 

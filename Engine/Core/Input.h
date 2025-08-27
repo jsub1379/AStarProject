@@ -2,6 +2,7 @@
 
 #include "Core.h"
 
+//키 입력받을 때 사용
 class Engine_API Input
 {
 	friend class Engine;

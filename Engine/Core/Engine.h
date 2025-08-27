@@ -1,7 +1,7 @@
 #pragma once
 #include "Core.h"
 #include "Input.h"
-
+#include "../Level/Level.h"
 #include <WIndows.h>
 struct EngineSettings
 {
@@ -18,6 +18,8 @@ public:
 
 	virtual void CleanUp();
 
+	void AddLevel(Level* level);
+
 	void Quit();
 
 	static Engine& Get();
@@ -29,6 +31,7 @@ private:
 
 protected:
 	bool isQuit = false;
+	Level* mainLevel = nullptr;
 	Input input;
 	EngineSettings settings;
 	static Engine* instance;

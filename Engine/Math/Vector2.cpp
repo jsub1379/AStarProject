@@ -16,12 +16,13 @@ Vector2::Vector2(int x, int y)
 
 Vector2::~Vector2()
 {
-    if (value == nullptr)
-    {
-        return;
-    }
+    //if (value == nullptr)
+    //{
+    //    return;
+    //}
 
-    delete[] value;
+    //delete[] value;
+    //todo: 소멸자 구성
 }
 
 Vector2 Vector2::operator+(const Vector2& other) const

@@ -80,20 +80,20 @@ Level* Actor::GetOwner()
 	return owner;
 }
 
-void Actor::Destroy()
-{
-	// 중복 삭제 방지 처리.
-	if (isExpired)
-	{
-		return;
-	}
-
-	// 삭제 요청 되었다고 설정.
-	isExpired = true;
-
-	// 레벨에 삭제 요청.
-	owner->DestroyActor(this);
-}
+//void Actor::Destroy()
+//{
+//	// 중복 삭제 방지 처리.
+//	if (isExpired)
+//	{
+//		return;
+//	}
+//
+//	// 삭제 요청 되었다고 설정.
+//	isExpired = true;
+//
+//	// 레벨에 삭제 요청.
+//	owner->DestroyActor(this);
+//}
 
 void Actor::QuitGame()
 {
